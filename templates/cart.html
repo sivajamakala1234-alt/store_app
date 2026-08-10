@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+    <h1>Your Cart</h1>
+
+    {% if line_items %}
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Subtotal</th>
+                <th></th>
+            </tr>
+            {% for item in line_items %}
+                <tr>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.subtotal) }}</td>
+                    <td>
+                        <form method="POST"
+                              action="{{ url_for('remove_from_cart', product_id=item.id) }}">
+                            <button type="submit">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td colspan="2">Total</td>
+                <td colspan="2">${{ "%.2f"|format(total) }}</td>
+            </tr>
+        </table>
+        <br>
+        <a href="{{ url_for('checkout') }}"><button>Proceed to Checkout</button></a>
+    {% else %}
+        <p>Your cart is empty.</p>
+    {% endif %}
+{% endblock %}

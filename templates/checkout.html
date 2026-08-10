@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+    {% if order_placed %}
+        <h1>Order Confirmed!</h1>
+        <p>Thanks, {{ customer_name }}. Your mock order of
+           ${{ "%.2f"|format(total) }} has been placed.</p>
+        <a href="{{ url_for('index') }}"><button>Continue Shopping</button></a>
+    {% else %}
+        <h1>Checkout</h1>
+        <table>
+            {% for item in line_items %}
+                <tr>
+                    <td>{{ item.name }} x{{ item.quantity }}</td>
+                    <td>${{ "%.2f"|format(item.subtotal) }}</td>
+                </tr>
+            {% endfor %}
+            <tr class="total-row">
+                <td>Total</td>
+                <td>${{ "%.2f"|format(total) }}</td>
+            </tr>
+        </table>
+        <br>
+        <form method="POST">
+            <label>Name: <input type="text" name="name" required></label><br><br>
+            <label>Card Number: <input type="text" placeholder="4242 4242 4242 4242" required></label><br><br>
+            <button type="submit">Place Order (Mock Payment)</button>
+        </form>
+    {% endif %}
+{% endblock %}
